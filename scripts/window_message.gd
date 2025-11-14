@@ -18,6 +18,8 @@ signal confirmation
 var text := ""
 var finished := false
 var active := true
+var typing_player: AudioStreamPlayer
+var typing_sfx_stream: AudioStream
 
 func show_text(_text: String):
     text = _text
@@ -25,13 +27,17 @@ func show_text(_text: String):
     label.visible_characters = label.get_total_character_count()
     visible = true
     finished = true
+    typing_sfx_stream = null
 
-func scroll_text(_text: String):
+func scroll_text(_text: String, typing_sfx: AudioStream = null):
     text = _text
     label.text = _text
     label.visible_characters = 0
     visible = true
     finished = false
+    typing_sfx_stream = typing_sfx if typing_sfx else SFX.SFX_TYPER
+    if typing_player:
+        typing_player.stop()
     timer.start()
 
 func prompt(_text: String, scrolling := true):
@@ -94,6 +100,8 @@ func _ready() -> void:
     timer.timeout.connect(_on_timer_timeout)
     line_edit_submit.button_down.connect(_on_line_edit_submit)
     advance_button.button_down.connect(_on_advance_button_down)
+    typing_player = AudioStreamPlayer.new()
+    add_child(typing_player)
 
 func advance_text():
     if finished:
@@ -110,6 +118,7 @@ func _process(_delta: float) -> void:
 func _on_timer_timeout() -> void:
     if visible and not finished:
         label.visible_characters += 1
+        _handle_typing_audio()
         if label.visible_characters >= label.get_total_character_count():
             finished = true
             finished_displaying_text.emit()
@@ -127,3 +136,26 @@ func _on_advance_button_down():
         option_selected.emit(-1)
     else:
         advance_text()
+
+func _handle_typing_audio():
+    if typing_sfx_stream == null or typing_player == null:
+        return
+    if typing_player.playing:
+        return
+    var char_idx := label.visible_characters - 1
+    if char_idx < 0 or char_idx >= text.length():
+        return
+    var character := text.substr(char_idx, 1)
+    if not _is_playable_character(character):
+        return
+    typing_player.stream = typing_sfx_stream
+    typing_player.play()
+
+func _is_playable_character(character: String) -> bool:
+    if character.is_empty():
+        return false
+    var codepoint := character.unicode_at(0)
+    var is_number := codepoint >= 48 and codepoint <= 57
+    var is_uppercase := codepoint >= 65 and codepoint <= 90
+    var is_lowercase := codepoint >= 97 and codepoint <= 122
+    return is_number or is_uppercase or is_lowercase

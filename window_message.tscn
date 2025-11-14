@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=3 uid="uid://btkn8cndv3tno"]
 
-[ext_resource type="Script" path="res://scripts/window_message.gd" id="1_chw1k"]
+[ext_resource type="Script" uid="uid://bvo6rapfd6syj" path="res://scripts/window_message.gd" id="1_chw1k"]
 [ext_resource type="FontFile" uid="uid://cetimtkdjojjd" path="res://fonts/prstart.ttf" id="3_44a63"]
-[ext_resource type="Script" path="res://scripts/box_menu.gd" id="3_yj6my"]
-[ext_resource type="Script" path="res://scripts/inventory.gd" id="4_nvxd1"]
+[ext_resource type="Script" uid="uid://1cpaxn6r30ro" path="res://scripts/box_menu.gd" id="3_yj6my"]
+[ext_resource type="Script" uid="uid://cvtes0mncr3l7" path="res://scripts/inventory.gd" id="4_nvxd1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rupey"]
 content_margin_left = 0.0
@@ -65,7 +65,7 @@ uppercase = true
 max_lines_visible = 9
 
 [node name="Timer" type="Timer" parent="WindowMessage"]
-wait_time = 0.25
+wait_time = 0.1
 
 [node name="AdvanceButton" type="Button" parent="."]
 layout_mode = 1
@@ -83,7 +83,7 @@ text = ">"
 
 [node name="VMenu" type="VBoxContainer" parent="."]
 visible = false
-layout_mode = 2
+layout_mode = 0
 offset_left = 196.0
 offset_top = 216.0
 offset_right = 284.0
