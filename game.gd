@@ -183,7 +183,7 @@ func inn():
     await window_message.closed
 
     text = "Hello " + CTX.player_name + " ..."
-    window_message.scroll_text(text)
+    window_message.scroll_text(text, SFX.SFX_VOICE_HUMAN_WOMAN)
     await window_message.closed
 
     Music.play()
@@ -210,20 +210,20 @@ func talk_with_woman():
     await window_message.closed
 
     Music.stop()
-    window_message.scroll_text("You sense it too, don't you?")
+    window_message.scroll_text("You sense it too, don't you?", SFX.SFX_VOICE_HUMAN_WOMAN)
     await window_message.closed
 
     Music.play()
-    window_message.scroll_text("The nameless horror that stalks the night, older than time and hungrier than the grave.")
+    window_message.scroll_text("The nameless horror that stalks the night, older than time and hungrier than the grave.", SFX.SFX_VOICE_HUMAN_WOMAN)
     await window_message.closed
 
     window_message.scroll_text("The woman's touch sends a cold shiver down your spine.")
     await window_message.closed
 
-    window_message.scroll_text("Within these walls, it cannot touch you,..")
+    window_message.scroll_text("Within these walls, it cannot touch you,..", SFX.SFX_VOICE_HUMAN_WOMAN)
     await window_message.closed
 
-    window_message.scroll_text("The Quill protects... but the price is steep.")
+    window_message.scroll_text("The Quill protects... but the price is steep.", SFX.SFX_VOICE_HUMAN_WOMAN)
     await window_message.closed
 
     window_message.show_menu(

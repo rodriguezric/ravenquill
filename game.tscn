@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://ckx63iw3ydxft"]
 
-[ext_resource type="Script" path="res://game.gd" id="1_2yf3h"]
+[ext_resource type="Script" uid="uid://bhclc40xue5wi" path="res://game.gd" id="1_2yf3h"]
 [ext_resource type="PackedScene" uid="uid://btkn8cndv3tno" path="res://window_message.tscn" id="2_inb0o"]
-[ext_resource type="Script" path="res://enemy.gd" id="3_tvjkd"]
+[ext_resource type="Script" uid="uid://b8mf272sfvmvc" path="res://enemy.gd" id="3_tvjkd"]
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_2yf3h")
