@@ -3,6 +3,7 @@ extends Node2D
 @onready var window_message: Control = $CanvasLayer/WindowMessage
 @onready var line_edit: LineEdit = $LineEdit
 @onready var the_end_label: Label = $"CanvasLayer/CenterContainer/the end"
+@onready var player_window = $CanvasLayer/PlayerWindow
 
 signal got_player_name
 signal battle_scene_completed
@@ -70,6 +71,7 @@ func use_potion():
     VFX.flash(Color.YELLOW)
     SFX.play_track(SFX.PORTAL)
     CTX.stats.hp = min(CTX.stats.hp + hp, CTX.stats.max_hp)
+    player_window.update_status()
     window_message.scroll_text("Healed " + str(hp) + " HP.")
     await window_message.closed
 
@@ -89,6 +91,7 @@ func use_torch():
             await window_message.closed
 
             CTX.stats.hp -= 1
+            player_window.update_status()
             if CTX.stats.hp == 0:
                 Music.stop()
                 window_message.scroll_text("What a tragic way to die.")
@@ -125,6 +128,7 @@ var torch = {
 func initialize_player():
     CTX.stats.hp = 10
     CTX.inventory = [potion.duplicate(), torch.duplicate(), torch.duplicate()]
+    player_window.update_status()
 
 func _ready() -> void:
     initialize_player()
@@ -142,6 +146,7 @@ func _ready() -> void:
 func get_player_name():
     CTX.player_name = await window_message.prompt("What is your name?")
     if CTX.player_name:
+        player_window.update_status()
         emit_signal("got_player_name")
     else:
         VFX.flash(Color.WHITE)
@@ -423,6 +428,7 @@ func battle_scene(enemy=null):
     CTX.enemy = enemy
     if not enemy:
         CTX.enemy = enemies.pick_random().duplicate()
+    player_window.show_for_battle()
 
     VFX.fadeout()
     await VFX.fadeout_finished
@@ -460,6 +466,7 @@ func battle_scene(enemy=null):
 
                 battle_scene_completed.emit()
                 CTX.battle_flg = false
+                player_window.hide_for_battle()
                 return
 
             window_message.scroll_text("The " + CTX.enemy.name + " prevents you from escapng.")
@@ -471,6 +478,7 @@ func battle_scene(enemy=null):
 
             battle_scene_completed.emit()
             CTX.battle_flg = false
+            player_window.hide_for_battle()
             return
 
         await enemy_attack()
@@ -483,6 +491,7 @@ func battle_scene(enemy=null):
             VFX.fadeout()
             await VFX.fadeout_finished
 
+            player_window.hide_for_battle()
             get_tree().change_scene_to_file('res://title.tscn')
 
 func player_attack():
@@ -538,6 +547,7 @@ func enemy_attack():
         SFX.play_track(SFX.HIT)
         var crit_dmg = CTX.enemy.atk * 2
         CTX.stats.hp -= crit_dmg
+        player_window.update_status()
         window_message.scroll_text("The " + CTX.enemy.name + " fericiously " + verb + " you for " + str(crit_dmg) + " damage!")
         await window_message.closed
 
@@ -547,5 +557,6 @@ func enemy_attack():
     SFX.play_track(SFX.HIT)
     var dmg = rng.randi_range(1, CTX.enemy.atk)
     CTX.stats.hp -= dmg
+    player_window.update_status()
     window_message.scroll_text("The " + CTX.enemy.name + " " + verb + " you for " + str(dmg) + " damage...")
     await window_message.closed
