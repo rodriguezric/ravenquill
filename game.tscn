@@ -1,8 +1,26 @@
-[gd_scene load_steps=4 format=3 uid="uid://ckx63iw3ydxft"]
+[gd_scene load_steps=7 format=3 uid="uid://ckx63iw3ydxft"]
 
 [ext_resource type="Script" uid="uid://bhclc40xue5wi" path="res://game.gd" id="1_2yf3h"]
 [ext_resource type="PackedScene" uid="uid://btkn8cndv3tno" path="res://window_message.tscn" id="2_inb0o"]
 [ext_resource type="Script" uid="uid://b8mf272sfvmvc" path="res://enemy.gd" id="3_tvjkd"]
+[ext_resource type="Script" uid="uid://dwo1dc3p4oof8" path="res://scripts/player_window.gd" id="4_u7ud1"]
+[ext_resource type="FontFile" uid="uid://cetimtkdjojjd" path="res://fonts/prstart.ttf" id="5_cgu0f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jc7dt"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 0.909804)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
 
 [node name="Game" type="Node2D"]
 script = ExtResource("1_2yf3h")
@@ -32,5 +50,52 @@ visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 21
 text = "THE END"
+
+[node name="PlayerWindow" type="MarginContainer" parent="CanvasLayer"]
+visible = false
+layout_mode = 1
+anchor_left = 0.5
+anchor_top = 0.75
+anchor_right = 0.5
+anchor_bottom = 0.75
+offset_left = -100.0
+offset_top = -60.0
+offset_right = 100.0
+offset_bottom = 60.0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+script = ExtResource("4_u7ud1")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/PlayerWindow"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 72)
+theme_override_styles/panel = SubResource("StyleBoxFlat_jc7dt")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PlayerWindow/Panel"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="CharacterName" type="Label" parent="CanvasLayer/PlayerWindow/Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("5_cgu0f")
+theme_override_font_sizes/font_size = 16
+text = ""
+
+[node name="HpLabel" type="Label" parent="CanvasLayer/PlayerWindow/Panel/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+theme_override_fonts/font = ExtResource("5_cgu0f")
+theme_override_font_sizes/font_size = 14
+text = "HP: 0/0"
 
 [node name="WindowMessage" parent="CanvasLayer" instance=ExtResource("2_inb0o")]
